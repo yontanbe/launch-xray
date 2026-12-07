@@ -94,3 +94,9 @@ test("CSV escapes quotes and commas", () => {
   const csv = toCSV([{ id: "1", handle: "a", time: 0, paid: true, verified: false, text: 'he said "hi", ok' }]);
   assert.match(csv, /"he said ""hi"", ok"/);
 });
+
+test("website copies of analysis.js and chart.js match the extension", () => {
+  for (const f of ["analysis.js", "chart.js"]) {
+    assert.equal(readFileSync(new URL(`../docs/${f}`, import.meta.url), "utf8"), readFileSync(new URL(`../extension/${f}`, import.meta.url), "utf8"), f);
+  }
+});

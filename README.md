@@ -8,6 +8,8 @@ A Chrome extension that shows how a launch post on X actually spread. One click 
 - Groups of quotes with near identical wording (copy paste talking points)
 - A 0 to 100 signal score: organic, mixed, or strong coordination signals
 
+Website with a live demo: https://yontanbe.github.io/launch-xray/
+
 Example from the test fixture:
 
 > 89. Strong coordination signals.

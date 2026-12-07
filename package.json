@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "fixtures": "node test/fixtures/make.js",
+    "site": "cp extension/analysis.js extension/chart.js docs/",
     "zip": "cd extension && zip -qr ../launch-xray.zip . -x '.*'"
   },
   "devDependencies": { "jsdom": "^25.0.0", "playwright-core": "^1.49.0" },

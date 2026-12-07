@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Launch X-Ray",
+  "version": "0.1.0",
+  "description": "See how a launch post on X spread: a quote timeline, bursts, Paid partnership labels and copy-paste quotes. Reads only what is on your screen.",
+  "action": { "default_popup": "popup.html", "default_title": "Launch X-Ray" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["extract.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [],
+  "host_permissions": []
+}

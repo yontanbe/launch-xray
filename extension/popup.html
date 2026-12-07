@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Launch X-Ray</title>
+<style>
+  :root { --bg:#0a0a0f; --card:#14141c; --line:#262633; --txt:#ececf1; --mut:#8b8ba0; --acc:#38bdf8; --paid:#f43f5e; --ok:#4ade80; --warn:#fbbf24 }
+  body { margin:0; width:380px; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--txt) }
+  header { display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border-bottom:1px solid var(--line) }
+  h1 { font-size:16px; margin:0 } h1 span { color:var(--acc) }
+  main { padding:12px 14px }
+  button { background:var(--acc); color:#04111a; border:0; border-radius:8px; padding:8px 12px; font-weight:700; cursor:pointer }
+  button.ghost { background:transparent; color:var(--txt); border:1px solid var(--line) }
+  .score { display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px }
+  .num { font-size:34px; font-weight:800; min-width:64px; text-align:center }
+  .muted { color:var(--mut); font-size:12px }
+  ul { margin:6px 0; padding-inline-start:18px } li { margin:3px 0 }
+  svg { width:100%; height:120px; background:var(--card); border:1px solid var(--line); border-radius:10px }
+  .row { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap }
+  .empty { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:14px }
+  [hidden] { display:none !important }
+</style>
+</head>
+<body>
+<header><h1>Launch <span>X-Ray</span></h1><button class="ghost" id="lang">עברית</button></header>
+<main>
+  <div id="empty" class="empty" hidden></div>
+  <div id="res" hidden>
+    <div class="score"><div class="num" id="num"></div><div><b id="label"></b><div class="muted" id="meta"></div></div></div>
+    <svg id="chart" viewBox="0 0 360 120" preserveAspectRatio="none"></svg>
+    <div class="muted" id="legend"></div>
+    <ul id="signals"></ul>
+    <p class="muted" id="disclaimer"></p>
+    <div class="row">
+      <button id="refresh"></button>
+      <button class="ghost" id="csv">CSV</button>
+      <button class="ghost" id="json">JSON</button>
+      <button class="ghost" id="reset"></button>
+    </div>
+  </div>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

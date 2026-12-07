@@ -1,0 +1,14 @@
+{
+  "name": "launch-xray",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that shows how a launch post on X spread: quote timeline, bursts, Paid partnership labels, copy-paste quotes.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "fixtures": "node test/fixtures/make.js",
+    "zip": "cd extension && zip -qr ../launch-xray.zip . -x '.*'"
+  },
+  "devDependencies": { "jsdom": "^25.0.0", "playwright-core": "^1.49.0" },
+  "license": "MIT"
+}

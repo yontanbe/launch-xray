@@ -16,6 +16,13 @@ Example from the test fixture:
 > Burst of 84 posts between minute 15 and 45 (16.8x the average rate).
 > 31 of 110 posts carry a Paid partnership label. 31 of the paid posts landed inside that burst.
 
+## Guides and website
+
+- Website and demo: https://yontanbe.github.io/launch-xray/
+- Full guide in English: https://jonathanai.io/blog/launch-xray-chrome-extension
+- מדריך מלא בעברית: https://theailazyleader.com/he/blog/launch-xray-viral-launch-x-guide-hebrew
+- More free tools: https://github.com/yontanbe/free-tools
+
 ## Signals, not proof
 
 Bursts and similar wording also happen naturally: a big account shares a post, a community rallies, people quote the same headline. Paid partnership labels are self declared by the people posting. Launch X-Ray reports measurements. It does not say any company bought anything, and you should not accuse anyone based on it alone.

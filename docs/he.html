@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch X-Ray · ההשקה הוויראלית נקנתה?</title>
+<link rel="alternate" hreflang="en" href="./"><link rel="alternate" hreflang="he" href="he.html">
+
+<meta name="description" content="A free Chrome extension that x-rays how a launch post on X spread: quote bursts, Paid partnership labels and copy-paste talking points. Zero permissions.">
+<meta property="og:title" content="Launch X-Ray · was that viral launch bought?">
+<meta property="og:description" content="84 quotes between minute 15 and 45. 31 of them Paid partnership. See it in one click.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f6f3ec; --ink:#141414; --mut:#6b665c; --line:#ddd6c8; --red:#e5243b; --blue:#1d5cff; --card:#fffdf8; --green:#0f8a4b; --amber:#c27a00 }
+  * { box-sizing:border-box } html { scroll-behavior:smooth }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased }
+  .serif { font-family:Fraunces,Georgia,serif } .mono { font-family:"JetBrains Mono",ui-monospace,monospace }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 24px }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:2px solid var(--ink) }
+  .logo { font:900 22px Fraunces; letter-spacing:-.5px; text-decoration:none; color:var(--ink) } .logo span { color:var(--red) }
+  nav a.dl { background:var(--ink); color:var(--paper); text-decoration:none; padding:10px 16px; border-radius:999px; font-weight:600; font-size:14px }
+  .kicker { font:600 12px Inter; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-top:46px }
+  h1 { font:900 clamp(46px,8vw,112px)/.92 Fraunces; letter-spacing:-3px; margin:14px 0 22px; max-width:1000px }
+  h1 u { text-decoration:none; background:linear-gradient(transparent 62%, rgba(229,36,59,.25) 62%) }
+  .deck { font-size:21px; line-height:1.5; max-width:700px; color:#3a372f }
+  .byline { margin:26px 0 0; display:flex; gap:18px; flex-wrap:wrap; color:var(--mut); font-size:14px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:12px 0 }
+  .byline b { color:var(--ink) }
+
+  .xray { margin:50px 0 30px; background:var(--card); border:2px solid var(--ink); border-radius:22px; box-shadow:10px 10px 0 var(--ink); overflow:hidden }
+  .xray-top { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; padding:16px 20px; border-bottom:1px solid var(--line) }
+  .tabs { display:flex; background:#efe9dc; border-radius:999px; padding:4px }
+  .tabs button { border:0; background:none; font:600 14px Inter; padding:9px 16px; border-radius:999px; cursor:pointer; color:var(--mut) }
+  .tabs button.on { background:var(--ink); color:var(--paper) }
+  .demo-note { color:var(--mut); font-size:13px }
+  .xray-body { display:grid; grid-template-columns: 260px 1fr; }
+  .dial { border-inline-end:1px solid var(--line); padding:24px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px }
+  .dial svg { width:190px; height:190px }
+  .dial .label { font:700 20px/1.2 Fraunces } .dial small { color:var(--mut); font-size:13px; line-height:1.5 }
+  .chartbox { padding:20px 22px 14px }
+  #chart { width:100%; height:300px; display:block }
+  .legend { display:flex; gap:18px; color:var(--mut); font-size:13px; margin-top:6px; flex-wrap:wrap }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-inline-end:6px }
+  .findings { border-top:1px solid var(--line); display:grid; grid-template-columns: 1fr 1fr; }
+  .signals { padding:18px 22px; border-inline-end:1px solid var(--line) }
+  .signals h4, .feed h4 { margin:0 0 10px; font:600 12px Inter; letter-spacing:1.5px; text-transform:uppercase; color:var(--mut) }
+  .signals ol { margin:0; padding-inline-start:20px; line-height:1.6; font-size:15.5px } .signals li { margin-bottom:6px }
+  .feed { padding:18px 22px; max-height:330px; overflow:auto }
+  .post { border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:8px; background:#fff; font-size:14px }
+  .post .h { display:flex; justify-content:space-between; color:var(--mut); font-size:12.5px; margin-bottom:4px } .post .h b { color:var(--ink) }
+  .paid { display:inline-block; font:600 11px Inter; color:var(--red); border:1px solid var(--red); border-radius:6px; padding:1px 6px; margin-bottom:5px }
+
+  section { padding:90px 0; border-top:2px solid var(--ink) }
+  h2 { font:900 clamp(34px,5vw,60px)/1 Fraunces; letter-spacing:-1.5px; margin:0 0 16px }
+  .lead { font-size:19px; color:#3a372f; max-width:700px; line-height:1.55; margin:0 0 40px }
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:2px solid var(--ink); border-radius:18px; overflow:hidden; background:var(--card) }
+  .four > div { padding:24px 22px; border-inline-end:1px solid var(--line) } .four > div:last-child { border:0 }
+  .four .n { font:900 46px Fraunces; color:var(--red) } .four h3 { margin:6px 0 8px; font:700 20px Fraunces } .four p { margin:0; color:var(--mut); line-height:1.55; font-size:15px }
+
+  .zero { display:grid; grid-template-columns: auto 1fr; gap:50px; align-items:center }
+  .big0 { font:900 clamp(160px,22vw,300px)/.8 Fraunces; letter-spacing:-12px; color:var(--ink) }
+  .zero ul { list-style:none; padding:0; margin:0; font-size:18px; line-height:1.5 }
+  .zero li { padding:12px 0; border-bottom:1px solid var(--line) } .zero li b { display:block }  .zero li span { color:var(--mut); font-size:15.5px }
+
+  .steps { counter-reset:s; display:grid; grid-template-columns:repeat(4,1fr); gap:16px }
+  .steps div { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; position:relative }
+  .steps div::before { counter-increment:s; content:counter(s); font:900 36px Fraunces; color:var(--blue); display:block; margin-bottom:6px }
+  .steps b { display:block; margin-bottom:6px } .steps span { color:var(--mut); line-height:1.5; font-size:15px }
+  code { font-family:"JetBrains Mono"; background:#ebe5d6; padding:2px 6px; border-radius:5px; font-size:.9em }
+
+  .ethics { background:var(--ink); color:var(--paper); border-radius:22px; padding:44px; display:grid; grid-template-columns: 1fr 1.3fr; gap:40px }
+  .ethics h2 { color:var(--paper) } .ethics p { color:#cfc9bb; line-height:1.65; font-size:17px; margin:0 0 14px }
+
+  footer { padding:40px 0 60px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--mut); font-size:14px } footer a { color:var(--ink) }
+  @media (max-width:900px) { .xray-body, .findings, .zero, .ethics { grid-template-columns:1fr } .four, .steps { grid-template-columns:1fr 1fr } .dial { border:0; border-bottom:1px solid var(--line) } .signals { border:0; border-bottom:1px solid var(--line) } .xray { box-shadow:6px 6px 0 var(--ink) } }
+  pre, code, .term, .run, svg, canvas, .mono { direction:ltr; unicode-bidi:isolate }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="logo" href="#">Launch <span>X-Ray</span></a><span style="display:flex;gap:14px;align-items:center"><a href="./" style="color:inherit;opacity:.75;text-decoration:none">English</a><a class="dl" href="https://github.com/yontanbe/launch-xray">להורדת התוסף ↗</a></span></nav>
+
+  <div class="kicker">תוסף כרום חינמי</div>
+  <h1>ההשקה הוויראלית הזאת <u>נקנתה?</u></h1>
+  <p class="deck">חלק מההשקות הופכות לוויראליות. לאחרות מזריקים 80 עד 100 חשבונות בשעה הראשונה. Launch X-Ray קורא את לשונית הציטוטים שאתם כבר מסתכלים עליה ומראה את צורת ההתפשטות בקליק אחד.</p>
+  <div class="byline"><span><b>0</b> הרשאות</span><span><b>0</b> בקשות רשת</span><span><b>4</b> סימנים</span><span>עובד על <b>x.com</b></span><span>עברית ואנגלית</span></div>
+
+  <div class="xray">
+    <div class="xray-top">
+      <div class="tabs"><button data-k="seeded" class="on">השקה מוזרקת</button><button data-k="organic">השקה אורגנית</button></div>
+      <span class="demo-note">נתוני דמו, השקה בדיונית. התוסף מריץ את אותו קוד על פוסטים אמיתיים.</span>
+    </div>
+    <div class="xray-body">
+      <div class="dial"><svg viewBox="0 0 200 200" id="dial"></svg><div class="label" id="label"></div><small id="meta"></small></div>
+      <div class="chartbox"><svg id="chart" viewBox="0 0 800 300" preserveAspectRatio="none"></svg>
+        <div class="legend"><span><i style="background:#1d5cff"></i>ציטוטים לכל 5 דקות</span><span><i style="background:#e5243b"></i>שיתוף פעולה ממומן</span><span><i style="background:rgba(229,36,59,.12);border:1px dashed #e5243b"></i>30 הדקות הכי צפופות</span></div>
+      </div>
+    </div>
+    <div class="findings">
+      <div class="signals"><h4>מה נמצא</h4><ol id="signals"></ol></div>
+      <div class="feed"><h4>בתוך הפרץ</h4><div id="feed"></div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>ארבעה סימנים. בלי ניחושים.</h2>
+    <p class="lead">כל אחד נמדד ממה שעל המסך. ביחד הם נותנים ציון מ-0 עד 100, והציון תמיד מגיע עם הסיבות.</p>
+    <div class="four">
+      <div><div class="n">40</div><h3>תוויות ממומן</h3><p>כמה ציטוטים נושאים את תווית שיתוף הפעולה הממומן של X, והאם הם מתקבצים בפרץ.</p></div>
+      <div><div class="n">25</div><h3>הפרץ</h3><p>חלון ה-30 דקות הכי צפוף, בהשוואה לקצב הממוצע בכל השרשור.</p></div>
+      <div><div class="n">20</div><h3>נקודות מסר</h3><p>קבוצות של שלושה ציטוטים ומעלה עם ניסוח כמעט זהה, בלי להתחשב בקישורים, תיוגים ואימוג׳י.</p></div>
+      <div><div class="n">15</div><h3>השעה הראשונה</h3><p>החלק מכל הציטוטים שנחת ב-60 הדקות הראשונות אחרי שהפוסט עלה.</p></div>
+    </div>
+    <p class="lead" style="margin-top:22px;font-size:15px">המספרים הם הניקוד המקסימלי לכל סימן. זמני הפוסטים נלקחים ישר מהמזהים של X, שמקודדים בהם את זמן היצירה, אז לא צריך בדיקות נוספות.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap zero">
+    <div class="big0">0</div>
+    <div>
+      <h2>הרשאות.</h2>
+      <ul>
+        <li><b>קורא רק את המסך שלכם</b><span>הוא אוסף את הפוסטים ש-X כבר הציג לכם, תוך כדי גלילה.</span></li>
+        <li><b>בלי סקרייפינג, בלי API, בלי גלילה אוטומטית</b><span>הוא אף פעם לא לוחץ, לא טוען דפים ולא מדבר עם שום שרת.</span></li>
+        <li><b>שום דבר לא יוצא מהדפדפן</b><span>חוץ מקובץ CSV או JSON שאתם מייצאים בעצמכם.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>מתקינים בדקה.</h2>
+    <p class="lead">הדף בחנות של כרום בדרך. עד אז טוענים אותו ידנית.</p>
+    <div class="steps">
+      <div><b>הורדה</b><span>משכפלים או מורידים <a href="https://github.com/yontanbe/launch-xray" style="color:var(--ink)">את הריפו</a>.</span></div>
+      <div><b>טוענים</b><span>פותחים <code>chrome://extensions</code>, מפעילים Developer mode, לוחצים Load unpacked ובוחרים את התיקייה <code>extension</code> .</span></div>
+      <div><b>פותחים השקה</b><span>כל פוסט ב-x.com, ואז לשונית הציטוטים. גוללים כדי לטעון ציטוטים.</span></div>
+      <div><b>רנטגן</b><span>לוחצים על האייקון. גוללים עוד, Refresh, מייצאים CSV או JSON.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap ethics">
+    <h2>סימנים, לא הוכחה.</h2>
+    <div>
+      <p>פרצים וניסוחים דומים קורים גם מסיבות כנות: חשבון גדול שיתף, קהילה התגייסה, אנשים ציטטו אותה כותרת.</p>
+      <p>תוויות שיתוף פעולה ממומן מוצהרות על ידי מי שמפרסם. תווית אומרת שפוסט קיבל תשלום, לא שההשקה נקנתה.</p>
+      <p>Launch X-Ray מדווח מדידות כדי שתוכלו להסתכל מקרוב. אל תאשימו חברה או אדם רק על סמך זה.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- guides block -->
+<section style="padding:56px 0;border-top:1px solid rgba(127,127,127,.25)">
+  <div style="max-width:1140px;margin:0 auto;padding:0 24px">
+    <h2 style="margin:0 0 8px">המדריך המלא · The full guide</h2>
+    <p style="opacity:.7;margin:0 0 22px">צעד אחר צעד, בעברית ובאנגלית.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+      <a href="https://jonathanai.io/blog/launch-xray-chrome-extension" style="display:block;text-decoration:none;color:inherit;border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:20px;background:rgba(127,127,127,.07)"><small style="display:block;opacity:.65;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">English</small><strong style="font-size:18px">Read the full guide →</strong></a>
+      <a href="https://theailazyleader.com/he/blog/launch-xray-viral-launch-x-guide-hebrew" dir="rtl" style="display:block;text-decoration:none;color:inherit;border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:20px;background:rgba(127,127,127,.07);text-align:right"><small style="display:block;opacity:.65;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">עברית</small><strong style="font-size:18px">למדריך המלא בעברית ←</strong></a>
+      <a href="https://yontanbe.github.io/free-tools/" style="display:block;text-decoration:none;color:inherit;border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:20px;background:rgba(127,127,127,.07)"><small style="display:block;opacity:.65;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">More</small><strong style="font-size:18px">All my free tools →</strong></a>
+    </div>
+  </div>
+</section>
+<div class="wrap"><footer><span>Launch X-Ray · MIT · <a href="https://jonathanai.io">Jonathan AI</a></span><a href="https://github.com/yontanbe/launch-xray">github.com/yontanbe/launch-xray</a></footer></div>
+
+<script type="module">
+import { analyze, LABELS } from "./analysis.js";
+
+const data = await (await fetch("demo-data.json")).json();
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (svg, tag, a, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+function dial(score, label) {
+  const svg = $("dial"); svg.innerHTML = "";
+  const col = label === "strong" ? "#e5243b" : label === "mixed" ? "#c27a00" : "#0f8a4b";
+  const R = 78, C = 2 * Math.PI * R;
+  el(svg, "circle", { cx: 100, cy: 100, r: R, fill: "none", stroke: "#ebe5d6", "stroke-width": 16 });
+  const arc = el(svg, "circle", { cx: 100, cy: 100, r: R, fill: "none", stroke: col, "stroke-width": 16, "stroke-linecap": "round", transform: "rotate(-90 100 100)", "stroke-dasharray": C, "stroke-dashoffset": C });
+  arc.style.transition = "stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)";
+  const t = el(svg, "text", { x: 100, y: 116, "text-anchor": "middle", "font-family": "Fraunces", "font-weight": 900, "font-size": 56, fill: "#141414" }, "0");
+  requestAnimationFrame(() => (arc.style.strokeDashoffset = C * (1 - score / 100)));
+  const t0 = performance.now();
+  const count = () => { const p = Math.min(1, (performance.now() - t0) / 1100); t.textContent = Math.round(score * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(count); };
+  count();
+}
+
+function chart(r) {
+  const svg = $("chart"); svg.innerHTML = "";
+  const W = 800, H = 300, padL = 34, padB = 28, bins = r.histogram, max = Math.max(...bins.map((b) => b.count), 1);
+  const bw = (W - padL) / bins.length, y = (v) => H - padB - ((H - padB - 22) * v) / max;
+  for (let g = 0; g <= max; g += Math.max(5, Math.ceil(max / 4 / 5) * 5)) {
+    el(svg, "line", { x1: padL, x2: W, y1: y(g), y2: y(g), stroke: "#e6dfd0" });
+    el(svg, "text", { x: padL - 8, y: y(g) + 4, "text-anchor": "end", "font-size": 11, fill: "#6b665c", "font-family": "JetBrains Mono" }, g);
+  }
+  const b = r.burst;
+  if (b && b.count >= 8 && r.label !== "organic") {
+    const x0 = padL + (b.start / 5) * bw, x1 = padL + (b.end / 5) * bw;
+    el(svg, "rect", { x: x0, y: 8, width: x1 - x0, height: H - padB - 8, fill: "rgba(229,36,59,.08)", stroke: "#e5243b", "stroke-dasharray": "5 4" });
+    el(svg, "text", { x: x1 + 10, y: 30, "font-family": "Fraunces", "font-weight": 700, "font-size": 17, fill: "#e5243b" }, `${b.count} quotes in ${b.end - b.start} min`);
+    el(svg, "text", { x: x1 + 10, y: 50, "font-size": 13, fill: "#6b665c" }, `${b.ratio}x the average rate · ${b.paid} paid`);
+  }
+  bins.forEach((bin, i) => {
+    const x = padL + i * bw + 1.5, w = Math.max(1, bw - 3);
+    const rect = el(svg, "rect", { x, y: H - padB, width: w, height: 0, fill: "#1d5cff", rx: 2 });
+    const prect = el(svg, "rect", { x, y: H - padB, width: w, height: 0, fill: "#e5243b", rx: 2 });
+    setTimeout(() => {
+      for (const [e, v] of [[rect, bin.count], [prect, bin.paid]]) { e.style.transition = "all .55s cubic-bezier(.2,.8,.2,1)"; e.setAttribute("y", y(v)); e.setAttribute("height", H - padB - y(v)); }
+    }, 15 * i);
+  });
+  for (let m = 0; m < bins.length * 5; m += 30) el(svg, "text", { x: padL + (m / 5) * bw, y: H - 8, "font-size": 11, fill: "#6b665c", "font-family": "JetBrains Mono", "text-anchor": "middle" }, `${m}m`);
+}
+
+function show(kind) {
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.k === kind));
+  const d = data[kind];
+  const r = analyze({ focalTime: d.launch, items: d.items, kind: "quotes", now: d.launch + 12 * 3600_000 });
+  dial(r.score, r.label);
+  $("label").textContent = LABELS[r.label].en.split(".")[0] + ".";
+  $("meta").textContent = `${r.n} quotes over ${Math.round(r.spanMinutes / 60)} hours`;
+  $("signals").innerHTML = r.signals.length ? r.signals.map((s) => `<li>${s.en}</li>`).join("") : "<li>No burst, no paid labels, no repeated wording. Looks like people talking.</li>";
+  chart(r);
+  const b = r.burst;
+  const inBurst = d.items.map((it) => ({ ...it, m: (it.time - d.launch) / 60000 })).filter((it) => it.m >= b.start && it.m <= b.end).slice(0, 14);
+  $("feed").innerHTML = inBurst.map((p) => `<div class="post"><div class="h"><b>@${esc(p.handle)}</b><span>+${Math.round(p.m)} min</span></div>${p.paid ? '<span class="paid">Paid partnership</span><br>' : ""}${esc(p.text)}</div>`).join("");
+}
+document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => show(b.dataset.k)));
+show("seeded");
+</script>
+</body>
+</html>
